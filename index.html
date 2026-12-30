@@ -5,6 +5,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Web-Based Bill Generator</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('deTheme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/favicon.jpg">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2146,6 +2155,566 @@
         display: none !important;
       }
     }
+
+    /* ========================================================
+       Dark Mode Theme (html.dark)
+       Print & PDF export ALWAYS remain 100% pure white & crisp black!
+       ======================================================== */
+    #darkModeToggleBtn.is-dark {
+      color: #f59e0b !important;
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+
+    #darkModeToggleBtn.is-dark:hover {
+      color: #fbbf24 !important;
+      background-color: rgba(245, 158, 11, 0.24) !important;
+    }
+
+    html.dark {
+      color-scheme: dark;
+    }
+
+    html.dark body {
+      background: #0b1120 !important;
+      color: #e2e8f0;
+    }
+
+    /* Login Screen (Dark Mode) */
+    html.dark #loginContainer {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #17203a 100%) !important;
+    }
+
+    html.dark #loginCard {
+      background: rgba(17, 24, 39, 0.94) !important;
+      border-color: #334155 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    html.dark #loginCard h2 {
+      color: #f8fafc !important;
+    }
+
+    html.dark #loginCard p {
+      color: #94a3b8 !important;
+    }
+
+    html.dark #loginCard .bg-blue-50 {
+      background-color: rgba(37, 99, 235, 0.18) !important;
+      border-color: rgba(59, 130, 246, 0.35) !important;
+      color: #60a5fa !important;
+    }
+
+    html.dark #loginCard .border-slate-100 {
+      border-color: #1e293b !important;
+    }
+
+    html.dark #loginError {
+      background-color: rgba(239, 68, 68, 0.14) !important;
+      border-color: rgba(239, 68, 68, 0.35) !important;
+      color: #fca5a5 !important;
+    }
+
+    html.dark .pin-input {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+      caret-color: #60a5fa !important;
+    }
+
+    html.dark .pin-input:hover {
+      background-color: #1e293b !important;
+    }
+
+    html.dark .pin-input:focus {
+      background-color: #1e293b !important;
+      border-color: #3b82f6 !important;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
+    }
+
+    html.dark .pin-input.pin-error {
+      border-color: #ef4444 !important;
+      background-color: rgba(127, 29, 29, 0.35) !important;
+      color: #fca5a5 !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25) !important;
+    }
+
+    html.dark .pin-input.pin-success {
+      border-color: #10b981 !important;
+      background-color: rgba(6, 78, 59, 0.4) !important;
+      color: #6ee7b7 !important;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3) !important;
+    }
+
+    html.dark #loginShieldBadge {
+      border-color: #111827 !important;
+    }
+
+    /* Top Toolbar & Mobile Cards */
+    @media (min-width: 640px) {
+      html.dark header {
+        background-color: rgba(17, 24, 39, 0.92) !important;
+        border-color: #334155 !important;
+        box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.5) !important;
+      }
+
+      html.dark #switchesContainer {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+      }
+
+      html.dark #switchesContainer .modern-switch:hover {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+      }
+
+      html.dark #switchesContainer .switch-desktop-divider {
+        background-color: #334155 !important;
+      }
+    }
+
+    @media (max-width: 639px) {
+      html.dark #switchesContainer {
+        background-color: rgba(15, 23, 42, 0.95) !important;
+        border-color: #334155 !important;
+      }
+
+      html.dark #switchesContainer .modern-switch {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+      }
+
+      html.dark header > div > div:last-child {
+        background-color: rgba(17, 24, 39, 0.95) !important;
+        border-color: #334155 !important;
+      }
+    }
+
+    html.dark #mobileSideNavBtn,
+    html.dark #toggleNav {
+      background-color: rgba(30, 41, 59, 0.95) !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+
+    html.dark #mobileSideNavBtn:hover,
+    html.dark #toggleNav:hover {
+      background-color: #283548 !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html.dark #toggleNav h2 {
+      color: #f8fafc !important;
+    }
+
+    html.dark #toggleNav .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    html.dark #billStatusBadge {
+      background-color: rgba(37, 99, 235, 0.18) !important;
+      border-color: rgba(59, 130, 246, 0.35) !important;
+      color: #93c5fd !important;
+    }
+
+    html.dark #mobileDocTitleDisplay {
+      background-color: rgba(37, 99, 235, 0.2) !important;
+      border-color: rgba(59, 130, 246, 0.4) !important;
+      color: #93c5fd !important;
+    }
+
+    html.dark #headerDocTitleDisplay {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+
+    html.dark #headerDocTitleDisplay:hover {
+      background-color: #1e293b !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html.dark #headerDocTitleDisplay > div:first-child {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+
+    html.dark #headerDocTitleDisplay .text-slate-600,
+    html.dark #headerDocTitleDisplay .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+
+    html.dark #headerDocTitleText {
+      color: #f1f5f9 !important;
+    }
+
+    html.dark #headerDocTitleEditWrap {
+      background-color: #0f172a !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html.dark #headerDocTitleInput {
+      color: #f8fafc !important;
+    }
+
+    html.dark #headerDocTitleCancelBtn {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+    }
+
+    html.dark #headerDocTitleCancelBtn:hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark .modern-switch-track {
+      background-color: #334155;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    html.dark #switchesContainer .text-slate-800,
+    html.dark #switchesContainer .text-slate-700,
+    html.dark #switchesContainer #gstToggleLabel,
+    html.dark #signature-toggle-container .text-gray-500 {
+      color: #e2e8f0 !important;
+    }
+
+    html.dark #signature-toggle-container label:hover {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+
+    html.dark label[title="Upload custom header image for letterhead"] {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+
+    html.dark label[title="Upload custom header image for letterhead"]:hover {
+      background-color: #283548 !important;
+      border-color: #475569 !important;
+    }
+
+    html.dark #removeItem {
+      background-color: rgba(244, 63, 94, 0.14) !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+      color: #fda4af !important;
+    }
+
+    html.dark #removeItem:hover {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+
+    /* Sidebar & Saved Bill Cards */
+    html.dark .side-nav {
+      background: #0f172a !important;
+      border-right-color: #334155 !important;
+      box-shadow: 10px 0 35px -5px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    html.dark .side-nav-footer {
+      background: #0f172a !important;
+      border-top-color: #1e293b !important;
+    }
+
+    html.dark .side-nav .border-gray-100 {
+      border-color: #1e293b !important;
+    }
+
+    html.dark .side-nav h2 {
+      color: #f8fafc !important;
+    }
+
+    html.dark #savedBillsCount {
+      color: #94a3b8 !important;
+    }
+
+    html.dark #closeNav,
+    html.dark #darkModeToggleBtn {
+      color: #94a3b8;
+    }
+
+    html.dark #closeNav:hover,
+    html.dark #darkModeToggleBtn:hover {
+      background-color: #1e293b !important;
+      color: #f8fafc !important;
+    }
+
+    html.dark #billSearchInput {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html.dark #billSearchInput::placeholder {
+      color: #64748b !important;
+    }
+
+    html.dark #billSearchInput:focus {
+      background-color: #0f172a !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html.dark .saved-bills-list::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+
+    html.dark .saved-bills-list::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    html.dark .saved-bill-card {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+
+    html.dark .saved-bill-card:hover {
+      background-color: #243247 !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html.dark .saved-bill-card .text-gray-800 {
+      color: #f1f5f9 !important;
+    }
+
+    html.dark .saved-bill-card .text-gray-400 {
+      color: #94a3b8 !important;
+    }
+
+    html.dark .saved-bill-card .bill-icon-box {
+      background-color: rgba(37, 99, 235, 0.2) !important;
+      color: #60a5fa !important;
+    }
+
+    html.dark .saved-bill-card.active {
+      background: rgba(37, 99, 235, 0.2) !important;
+      border-color: #3b82f6 !important;
+      box-shadow: inset 0 0 0 1.5px #3b82f6, 0 1px 6px rgba(37, 99, 235, 0.25) !important;
+    }
+
+    html.dark .saved-bill-card button:hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark #changeCredentialsBtn {
+      color: #e2e8f0 !important;
+    }
+
+    html.dark #changeCredentialsBtn:hover {
+      background-color: #1e293b !important;
+    }
+
+    html.dark #changeCredentialsBtn > div {
+      background-color: #1e293b !important;
+      color: #94a3b8 !important;
+    }
+
+    html.dark #logoutBtn {
+      color: #fca5a5 !important;
+    }
+
+    html.dark #logoutBtn:hover {
+      background-color: rgba(239, 68, 68, 0.14) !important;
+    }
+
+    html.dark #logoutBtn > div {
+      background-color: rgba(239, 68, 68, 0.16) !important;
+      color: #f87171 !important;
+    }
+
+    /* Modals & Toasts & Loader */
+    html.dark #settingsModal > div,
+    html.dark #appPromptModal > div,
+    html.dark #appConfirmModal > div,
+    html.dark #appUnsavedModal > div,
+    html.dark #duplicateModal > div,
+    html.dark #renameModal > div {
+      background-color: #111827 !important;
+      border: 1px solid #334155 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html.dark #settingsModal h2,
+    html.dark #appPromptModal h3,
+    html.dark #appConfirmModal h3,
+    html.dark #appUnsavedModal h3,
+    html.dark #duplicateModal h3,
+    html.dark #renameModal h3 {
+      color: #f8fafc !important;
+    }
+
+    html.dark #settingsModal label,
+    html.dark #appPromptModal label,
+    html.dark #duplicateModal label,
+    html.dark #renameModal label,
+    html.dark #appConfirmModal p,
+    html.dark #appUnsavedModal p,
+    html.dark #appPromptModal p,
+    html.dark #duplicateModal p,
+    html.dark #renameModal p {
+      color: #cbd5e1 !important;
+    }
+
+    html.dark #settingsModal input,
+    html.dark #appPromptModal input,
+    html.dark #duplicateModal input,
+    html.dark #renameModal input {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+
+    html.dark #appPromptCancelBtn,
+    html.dark #appConfirmCancelBtn,
+    html.dark #appUnsavedCancelBtn,
+    html.dark #cancelDuplicateBtn,
+    html.dark #cancelRenameBtn {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+
+    html.dark #appPromptCancelBtn:hover,
+    html.dark #appConfirmCancelBtn:hover,
+    html.dark #appUnsavedCancelBtn:hover,
+    html.dark #cancelDuplicateBtn:hover,
+    html.dark #cancelRenameBtn:hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark #appUnsavedDiscardBtn {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+      color: #fcd34d !important;
+    }
+
+    html.dark #toastRoot > div {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+
+    html.dark #toastRoot .text-gray-900 {
+      color: #f8fafc !important;
+    }
+
+    html.dark #toastRoot .text-gray-600 {
+      color: #cbd5e1 !important;
+    }
+
+    html.dark #loaderOverlay {
+      background-color: rgba(11, 17, 32, 0.78) !important;
+    }
+
+    /* Unit Suggestion Pill Bar (Dark Mode) */
+    html.dark .unit-suggestions-dropdown {
+      background: rgba(30, 41, 59, 0.96);
+      border-color: #475569;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    html.dark .unit-suggestion-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    html.dark .unit-suggestion-item.selected {
+      background: rgba(37, 99, 235, 0.25);
+      color: #93c5fd;
+      border-color: #3b82f6;
+    }
+
+    html.dark .unit-suggestion-item:hover,
+    html.dark .unit-suggestion-item.active,
+    html.dark .unit-suggestion-item.selected:hover,
+    html.dark .unit-suggestion-item.selected.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    html.dark .unit-suggestions-empty {
+      color: #94a3b8;
+    }
+
+    /* Bill / Invoice Preview (Dark on Screen ONLY) */
+    @media screen {
+      html.dark #bill {
+        background: #111827;
+        color: #e2e8f0;
+        border-color: #334155;
+        box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+      }
+
+      html.dark #bill table,
+      html.dark #bill th,
+      html.dark #bill td {
+        border-color: #475569;
+        color: #e2e8f0;
+      }
+
+      html.dark #bill .item-row:hover {
+        background-color: rgba(51, 65, 85, 0.45);
+      }
+
+      html.dark #bill #header-container,
+      html.dark #bill #footer-container {
+        background: #f1f5f9;
+      }
+
+      html.dark #bill #signature-img {
+        filter: brightness(0) invert(1) opacity(0.92);
+      }
+    }
+
+    /* PDF Export ALWAYS 100% Pure White & Black (even when Dark Mode is ON) */
+    html.dark #bill-pdf-export,
+    #bill-pdf-export {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    html.dark #bill-pdf-export table,
+    html.dark #bill-pdf-export th,
+    html.dark #bill-pdf-export td {
+      border-color: #000000 !important;
+      color: #000000 !important;
+      background: transparent !important;
+    }
+
+    html.dark #bill-pdf-export #header-container,
+    html.dark #bill-pdf-export #footer-container,
+    html.dark #bill-pdf-export #signature-img,
+    html.dark #bill-pdf-export img {
+      filter: none !important;
+      background: transparent !important;
+    }
+
+    /* Manual Print ALWAYS 100% Pure White & Black (even when Dark Mode is ON) */
+    @media print {
+      html,
+      html.dark,
+      body,
+      html.dark body,
+      #bill,
+      html.dark #bill,
+      #bill-pdf-export,
+      html.dark #bill-pdf-export {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      html.dark #bill table,
+      html.dark #bill th,
+      html.dark #bill td {
+        border-color: #000000 !important;
+        color: #000000 !important;
+        background: transparent !important;
+      }
+
+      html.dark #bill #header-container,
+      html.dark #bill #footer-container,
+      html.dark #bill #signature-img {
+        filter: none !important;
+        background: transparent !important;
+      }
+    }
   </style>
 </head>
 
@@ -2478,11 +3047,18 @@
       </div>
 
 
-      <button id="closeNav"
-        class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer shrink-0"
-        title="Close sidebar">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="darkModeToggleBtn" type="button"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:text-amber-500 hover:bg-gray-100 transition cursor-pointer shrink-0"
+          title="Switch to Dark Mode" aria-label="Toggle Dark Mode">
+          <i id="darkModeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="closeNav"
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer shrink-0"
+          title="Close sidebar">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Top Action: New Bill -->
@@ -3176,7 +3752,30 @@
       closeChangePasswordModal();
     }
 
+    // --- Dark Mode Toggle (Saved in localStorage, Print/PDF always pure white) ---
+    function applyDarkMode(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const btn = document.getElementById('darkModeToggleBtn');
+      if (btn) {
+        btn.classList.toggle('is-dark', isDark);
+        btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        btn.innerHTML = `<i id="darkModeIcon" data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      }
+      try { lucide.createIcons(); } catch { }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      try { localStorage.setItem('deTheme', nextDark ? 'dark' : 'light'); } catch { }
+      applyDarkMode(nextDark);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      // Sync Dark Mode button state with saved preference
+      applyDarkMode(document.documentElement.classList.contains('dark'));
+      document.getElementById('darkModeToggleBtn')?.addEventListener('click', toggleDarkMode);
+
       // Ensure defaults exist in storage lazily
       const existing = getCredentials();
       if (!localStorage.getItem('appCredentials')) {
