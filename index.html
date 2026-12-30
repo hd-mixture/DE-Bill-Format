@@ -1380,7 +1380,8 @@
       background-color: rgba(241, 245, 249, 0.6);
     }
 
-    @media (hover: none), (max-width: 640px) {
+    @media (hover: none),
+    (max-width: 640px) {
       .table-action-bar {
         opacity: 1 !important;
         pointer-events: auto !important;
@@ -1891,27 +1892,50 @@
         padding: 3px 2px !important;
         font-size: 10.5px !important;
       }
+
       #invoiceItems tr:first-child td:last-child {
         padding: 3px 2px !important;
         font-size: 10.5px !important;
       }
 
       /* Column widths on mobile: optimize so table fits smoothly */
-      #invoiceItems tr.item-header-row th:nth-child(1) { width: 6% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(2) { width: 33% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(3) { width: 14% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(4) { width: 7% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(5) { width: 7% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(6) { width: 16% !important; }
-      #invoiceItems tr.item-header-row th:nth-child(7) { width: 17% !important; }
+      #invoiceItems tr.item-header-row th:nth-child(1) {
+        width: 6% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(2) {
+        width: 33% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(3) {
+        width: 14% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(4) {
+        width: 7% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(5) {
+        width: 7% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(6) {
+        width: 16% !important;
+      }
+
+      #invoiceItems tr.item-header-row th:nth-child(7) {
+        width: 17% !important;
+      }
 
       /* Compact GST row cells on mobile */
       #gst-row td {
         padding: 2px !important;
       }
+
       #gst-row div {
         font-size: 10.5px !important;
       }
+
       #gst-row .cgst,
       #gst-row .sgst,
       #gst-row .gst-total {
@@ -1930,10 +1954,23 @@
     }
 
     @keyframes modernShake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20%,
+      60% {
+        transform: translateX(-6px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px);
+      }
     }
+
     .animate-shake {
       animation: modernShake 0.35s ease-in-out;
     }
@@ -1956,14 +1993,17 @@
       -webkit-user-select: text;
       user-select: text;
     }
+
     .pin-input:hover {
       background-color: #f1f5f9;
     }
+
     .pin-input:focus {
       background-color: #ffffff;
       border-color: #2563eb;
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
     }
+
     @media (min-width: 640px) {
       .pin-input {
         width: 54px;
@@ -1980,6 +2020,7 @@
       color: #dc2626 !important;
       box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25) !important;
     }
+
     .pin-input.pin-success {
       border-color: #10b981 !important;
       background-color: #ecfdf5 !important;
@@ -1994,35 +2035,153 @@
       filter: blur(8px) !important;
       transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease-out, filter 0.35s ease-out !important;
     }
+
     .login-container-fade-out {
       opacity: 0 !important;
       transition: opacity 0.35s ease-out !important;
+    }
+
+    /* Floating Unit Suggestion Pill Strip (Typing-Only + One-Tap Select) */
+    .unit-suggestions-dropdown {
+      position: fixed;
+      z-index: 2200;
+      max-width: calc(100vw - 16px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+      padding: 4px;
+      font-family: 'Calibri', system-ui, -apple-system, sans-serif;
+      display: none;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .unit-suggestions-dropdown.open {
+      display: flex;
+    }
+
+    .unit-suggestions-list {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 2px;
+    }
+
+    .unit-suggestions-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .unit-suggestion-item {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.25;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .unit-suggestion-item:active {
+      transform: scale(0.96);
+    }
+
+    .unit-suggestion-item:hover,
+    .unit-suggestion-item.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .unit-suggestion-item.selected {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .unit-suggestion-item.selected:hover,
+    .unit-suggestion-item.selected.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .unit-suggestions-empty {
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .unit-suggestions-dropdown {
+        padding: 5px;
+      }
+
+      .unit-suggestion-item {
+        font-size: 12.5px;
+        padding: 6px 13px;
+        min-height: 32px;
+      }
+    }
+
+    @media print {
+      .unit-suggestions-dropdown {
+        display: none !important;
+      }
     }
   </style>
 </head>
 
 <body>
   <!-- Modern PIN Login Screen -->
-  <div id="loginContainer" class="fixed inset-0 bg-gradient-to-br from-slate-100 via-blue-50/50 to-slate-200/90 flex items-center justify-center z-[2000] p-4 select-none">
-    
+  <div id="loginContainer"
+    class="fixed inset-0 bg-gradient-to-br from-slate-100 via-blue-50/50 to-slate-200/90 flex items-center justify-center z-[2000] p-4 select-none">
+
     <!-- Ambient Backdrop Glow Circles -->
-    <div class="absolute w-72 sm:w-96 h-72 sm:h-96 -top-20 -left-20 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute w-72 sm:w-96 h-72 sm:h-96 -bottom-20 -right-20 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    
+    <div
+      class="absolute w-72 sm:w-96 h-72 sm:h-96 -top-20 -left-20 bg-blue-400/20 rounded-full blur-3xl pointer-events-none">
+    </div>
+    <div
+      class="absolute w-72 sm:w-96 h-72 sm:h-96 -bottom-20 -right-20 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none">
+    </div>
+
     <!-- Modern Frosted Glass Card Container -->
-    <div id="loginCard" class="relative bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-2xl rounded-3xl p-5 sm:p-8 w-full max-w-[340px] sm:max-w-sm transition-all duration-300 mx-auto">
-      
+    <div id="loginCard"
+      class="relative bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-2xl rounded-3xl p-5 sm:p-8 w-full max-w-[340px] sm:max-w-sm transition-all duration-300 mx-auto">
+
       <!-- Top Accent Line -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 sm:w-32 h-1 bg-gradient-to-r from-transparent via-blue-600 to-transparent rounded-full opacity-90"></div>
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-24 sm:w-32 h-1 bg-gradient-to-r from-transparent via-blue-600 to-transparent rounded-full opacity-90">
+      </div>
 
       <!-- Brand Logo with Squircle Ring & Security Badge -->
       <div class="flex justify-center mb-3 sm:mb-3.5">
         <div class="relative group">
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-md border border-slate-200/80 ring-4 ring-blue-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="assets/favicon.jpg" alt="Darshan Enterprises Logo" class="w-full h-full rounded-xl object-contain block" />
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-md border border-slate-200/80 ring-4 ring-blue-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img src="assets/favicon.jpg" alt="Darshan Enterprises Logo"
+              class="w-full h-full rounded-xl object-contain block" />
           </div>
           <!-- Shield Badge -->
-          <div id="loginShieldBadge" class="absolute -bottom-1 -right-1 w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs border-2 border-white transition-all duration-200">
+          <div id="loginShieldBadge"
+            class="absolute -bottom-1 -right-1 w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs border-2 border-white transition-all duration-200">
             <i data-lucide="shield-check" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
           </div>
         </div>
@@ -2030,7 +2189,8 @@
 
       <!-- Header Typography -->
       <div class="text-center mb-4 sm:mb-5">
-        <span class="inline-block text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full mb-1 sm:mb-1.5">
+        <span
+          class="inline-block text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full mb-1 sm:mb-1.5">
           Darshan Enterprises
         </span>
         <h2 class="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
@@ -2042,17 +2202,22 @@
       </div>
 
       <!-- Error Message Banner -->
-      <div id="loginError" class="hidden items-center justify-center gap-2 bg-red-50 text-red-600 border border-red-200 px-3 py-2 rounded-xl text-xs font-semibold mb-4 transition-all animate-shake">
+      <div id="loginError"
+        class="hidden items-center justify-center gap-2 bg-red-50 text-red-600 border border-red-200 px-3 py-2 rounded-xl text-xs font-semibold mb-4 transition-all animate-shake">
         <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-red-500"></i>
         <span>Invalid PIN. Please try again.</span>
       </div>
 
       <!-- 4 PIN Input Boxes with Modern Focus Effects -->
       <div class="mb-4 sm:mb-5 flex justify-center items-center gap-2.5 sm:gap-3">
-        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="pin-input" />
-        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="pin-input" />
-        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="pin-input" />
-        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="pin-input" />
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+          class="pin-input" />
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+          class="pin-input" />
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+          class="pin-input" />
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+          class="pin-input" />
       </div>
 
       <!-- Action Button -->
@@ -2060,11 +2225,13 @@
         class="group w-full py-2.5 sm:py-3 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer">
         <i data-lucide="lock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:scale-110"></i>
         <span>Unlock Workspace</span>
-        <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5"></i>
+        <i data-lucide="arrow-right"
+          class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5"></i>
       </button>
 
       <!-- Security Trust Footer -->
-      <div class="mt-4 sm:mt-5 pt-3 sm:pt-3.5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] text-slate-400 font-medium">
+      <div
+        class="mt-4 sm:mt-5 pt-3 sm:pt-3.5 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] text-slate-400 font-medium">
         <i data-lucide="shield" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400"></i>
         <span>Secure offline session • PIN protected</span>
       </div>
@@ -2416,7 +2583,8 @@
                   <span id="mobileDocTitleDisplay" role="button" tabindex="0" title="Tap to rename bill"
                     class="inline-flex items-center gap-1 min-w-0 max-w-full px-1.5 py-0.5 rounded-lg bg-blue-50/80 active:bg-blue-100 border border-blue-200/60 text-[9.5px] font-semibold text-blue-700 transition cursor-pointer">
                     <i data-lucide="file-text" class="w-3 h-3 shrink-0 text-blue-600"></i>
-                    <span id="mobileHeaderDocTitleText" class="line-clamp-2 break-words leading-tight">Untitled Bill</span>
+                    <span id="mobileHeaderDocTitleText" class="line-clamp-2 break-words leading-tight">Untitled
+                      Bill</span>
                     <i data-lucide="pencil" class="w-2.5 h-2.5 shrink-0 text-blue-400 opacity-70"></i>
                   </span>
                 </div>
@@ -2445,12 +2613,9 @@
           class="hidden xl:flex items-center justify-center flex-1 min-w-[240px] max-w-sm lg:max-w-md mx-3 select-none">
 
           <!-- View / Display Mode -->
-          <div id="headerDocTitleDisplay"
-            role="button"
-            tabindex="0"
-            title="Click to rename file"
+          <div id="headerDocTitleDisplay" role="button" tabindex="0" title="Click to rename file"
             class="group w-full flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-slate-50/80 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-200 shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left">
-            
+
             <!-- Document Icon Badge -->
             <div
               class="w-8 h-8 rounded-xl bg-white border border-slate-200/70 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 group-hover:border-blue-200 group-hover:bg-blue-50/50 transition-all duration-200">
@@ -2462,7 +2627,8 @@
               <div class="flex items-center gap-1.5 leading-none mb-0.5">
                 <span class="text-[9px] font-bold uppercase tracking-wider text-slate-600">File Name</span>
                 <span class="inline-block w-1 h-1 rounded-full bg-slate-300"></span>
-                <span class="text-[9px] font-medium text-slate-500 group-hover:text-blue-500 transition-colors">Tap to rename</span>
+                <span class="text-[9px] font-medium text-slate-500 group-hover:text-blue-500 transition-colors">Tap to
+                  rename</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <span id="headerDocTitleText"
@@ -2488,13 +2654,13 @@
             <input id="headerDocTitleInput" type="text"
               class="flex-1 min-w-0 text-xs font-semibold text-slate-800 bg-transparent border-0 focus:outline-none focus:ring-0 px-1 py-1"
               placeholder="Enter file name..." maxlength="60" autocomplete="off" spellcheck="false" />
-            
+
             <!-- Save Button -->
             <button id="headerDocTitleSaveBtn" type="button" title="Save name (Enter)"
               class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-xs transition duration-150 active:scale-95 cursor-pointer shrink-0">
               <i data-lucide="check" class="w-3.5 h-3.5"></i>
             </button>
-            
+
             <!-- Cancel Button -->
             <button id="headerDocTitleCancelBtn" type="button" title="Cancel (Esc)"
               class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 transition duration-150 active:scale-95 cursor-pointer shrink-0">
@@ -2607,115 +2773,117 @@
 
       <div class="table-hover-wrapper relative">
         <table>
-        <thead>
-          <tr>
-            <th colspan="7" class="bold text-center py-1 invoice-title" contenteditable="true" spellcheck="false">Tax
-              <span class="font-extrabold">INVOICE</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody id="invoiceItems">
-          <tr>
-            <td colspan="2" style="width: 80%; text-align: left;" class="align-top p-1" contenteditable="true"
-              spellcheck="false">
-              Detail of Consignee : <span class="font-extrabold">DARSHAN ENTERPRISES</span><br />
-              A-29, Radhekrishna Residency Kapodara Patia, Valia Road<br />
-              GIDC, Ankleshwar 393002, Dist- Bharuch (Gujarat)<br />
-              <span class="font-extrabold">GSTIN 24BCVPP7836H1ZW</span>
-            </td>
-            <td colspan="6" style="text-align: left;" class="align-top p-1" contenteditable="false" spellcheck="false">
-              Bill No : DE-<span id="billNoInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
-              Date : <span id="dateInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
-              P.O.No : <span id="poNoInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
-              P.O.Date : <span id="poDateInput" contenteditable="true" spellcheck="false" class="px-1"></span>
-            </td>
-          </tr>
-          <tr>
-            <td colspan="7" style="height: 80px;" class="align-top p-1" contenteditable="false" spellcheck="false">
-              BILLED TO,<br />
-              <div id="billed-to-line1" class="font-bold" contenteditable="true" spellcheck="false"
-                style="min-height: 20px;"></div>
-              <div id="billed-to-line2" contenteditable="true" spellcheck="false" style="min-height: 20px;"></div>
-              <div id="billed-to-line3" contenteditable="true" spellcheck="false" style="min-height: 20px;"></div>
-              <div class="mt-1">
-                <span class="font-extrabold">GSTIN</span> :
-                <span id="gstinInput" contenteditable="true" spellcheck="false" class="px-1"></span>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td colspan="7" class="bold p-1" contenteditable="true" spellcheck="false">Job :-</td>
-          </tr>
-          <tr class="text-center font-bold item-header-row" style="font-size: 12px;">
-            <th style="width: 5%;">Sr. No</th>
-            <th style="width: 39%;">Description</th>
-            <th style="width: 13%;">HSN/SAC</th>
-            <th style="width: 7%;">Qty</th>
-            <th style="width: 7%;">Unit</th>
-            <th style="width: 14%;">Rate</th>
-            <th style="width: 15%;">Amount</th>
-          </tr>
-          <tr class="text-center item-row">
-            <td>1</td>
-            <td class="text-left" contenteditable="true" spellcheck="false"></td>
-            <td contenteditable="true" spellcheck="false"></td>
-            <td class="quantity-cell" contenteditable="true" spellcheck="false"></td>
-            <td class="unit-cell" contenteditable="true" spellcheck="false"></td>
-            <td class="rate-cell text-right pr-1" contenteditable="true" spellcheck="false"></td>
-            <td class="text-right pr-1 amount" contenteditable="false">0.00</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colspan="6" class="text-right pr-1 font-bold">Total =</td>
-            <td class="text-right pr-1 total-amount" contenteditable="false">0.00</td>
-          </tr>
-          <tr id="gst-row">
-            <td colspan="2" class="p-1" contenteditable="true" spellcheck="false"
-              style="vertical-align: top; line-height: 1.45; word-break: break-word;">
-              <div>BANK Name : State Bank of India</div>
-              <div>Account No : 42085596249</div>
-              <div>IFSC Code : SBIN0017314</div>
-            </td>
-            <td colspan="4" style="padding: 0 5px;" contenteditable="false" spellcheck="false">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;">
-                <div>Add:- GST CGST <span style="display: inline-block; vertical-align: middle;">9%</span></div>
-                <div style="text-align: right; min-width: 65px;" class="cgst">0.00</div>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 13px;">
-                <div>SGST <span style="display: inline-block; vertical-align: middle;">9%</span></div>
-                <div style="text-align: right; min-width: 65px;" class="sgst">0.00</div>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: bold;">
-                <div>GST TOTAL =</div>
-                <div style="text-align: right; min-width: 65px;" class="gst-total">0.00</div>
-              </div>
-            </td>
-            <td class="text-right pr-1 font-bold" contenteditable="false" style="width: 15%;" id="gst-total-amount">0.00
-            </td>
-          </tr>
-          <tr>
-            <td colspan="6" class="bold p-1" contenteditable="true" spellcheck="false">RUPEES :- <span
-                class="amount-in-words" style="font-weight: normal;"></span></td>
-            <td class="text-right pr-1 total-in-words" contenteditable="false">0.00</td>
-          </tr>
-        </tfoot>
-      </table>
+          <thead>
+            <tr>
+              <th colspan="7" class="bold text-center py-1 invoice-title" contenteditable="true" spellcheck="false">Tax
+                <span class="font-extrabold">INVOICE</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="invoiceItems">
+            <tr>
+              <td colspan="2" style="width: 80%; text-align: left;" class="align-top p-1" contenteditable="true"
+                spellcheck="false">
+                Detail of Consignee : <span class="font-extrabold">DARSHAN ENTERPRISES</span><br />
+                A-29, Radhekrishna Residency Kapodara Patia, Valia Road<br />
+                GIDC, Ankleshwar 393002, Dist- Bharuch (Gujarat)<br />
+                <span class="font-extrabold">GSTIN 24BCVPP7836H1ZW</span>
+              </td>
+              <td colspan="6" style="text-align: left;" class="align-top p-1" contenteditable="false"
+                spellcheck="false">
+                Bill No : DE-<span id="billNoInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
+                Date : <span id="dateInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
+                P.O.No : <span id="poNoInput" contenteditable="true" spellcheck="false" class="px-1"></span><br />
+                P.O.Date : <span id="poDateInput" contenteditable="true" spellcheck="false" class="px-1"></span>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="7" style="height: 80px;" class="align-top p-1" contenteditable="false" spellcheck="false">
+                BILLED TO,<br />
+                <div id="billed-to-line1" class="font-bold" contenteditable="true" spellcheck="false"
+                  style="min-height: 20px;"></div>
+                <div id="billed-to-line2" contenteditable="true" spellcheck="false" style="min-height: 20px;"></div>
+                <div id="billed-to-line3" contenteditable="true" spellcheck="false" style="min-height: 20px;"></div>
+                <div class="mt-1">
+                  <span class="font-extrabold">GSTIN</span> :
+                  <span id="gstinInput" contenteditable="true" spellcheck="false" class="px-1"></span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="7" class="bold p-1" contenteditable="true" spellcheck="false">Job :-</td>
+            </tr>
+            <tr class="text-center font-bold item-header-row" style="font-size: 12px;">
+              <th style="width: 5%;">Sr. No</th>
+              <th style="width: 39%;">Description</th>
+              <th style="width: 13%;">HSN/SAC</th>
+              <th style="width: 7%;">Qty</th>
+              <th style="width: 7%;">Unit</th>
+              <th style="width: 14%;">Rate</th>
+              <th style="width: 15%;">Amount</th>
+            </tr>
+            <tr class="text-center item-row">
+              <td>1</td>
+              <td class="text-left" contenteditable="true" spellcheck="false"></td>
+              <td contenteditable="true" spellcheck="false"></td>
+              <td class="quantity-cell" contenteditable="true" spellcheck="false"></td>
+              <td class="unit-cell" contenteditable="true" spellcheck="false"></td>
+              <td class="rate-cell text-right pr-1" contenteditable="true" spellcheck="false"></td>
+              <td class="text-right pr-1 amount" contenteditable="false">0.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="6" class="text-right pr-1 font-bold">Total =</td>
+              <td class="text-right pr-1 total-amount" contenteditable="false">0.00</td>
+            </tr>
+            <tr id="gst-row">
+              <td colspan="2" class="p-1" contenteditable="true" spellcheck="false"
+                style="vertical-align: top; line-height: 1.45; word-break: break-word;">
+                <div>BANK Name : State Bank of India</div>
+                <div>Account No : 42085596249</div>
+                <div>IFSC Code : SBIN0017314</div>
+              </td>
+              <td colspan="4" style="padding: 0 5px;" contenteditable="false" spellcheck="false">
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                  <div>Add:- GST CGST <span style="display: inline-block; vertical-align: middle;">9%</span></div>
+                  <div style="text-align: right; min-width: 65px;" class="cgst">0.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                  <div>SGST <span style="display: inline-block; vertical-align: middle;">9%</span></div>
+                  <div style="text-align: right; min-width: 65px;" class="sgst">0.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: bold;">
+                  <div>GST TOTAL =</div>
+                  <div style="text-align: right; min-width: 65px;" class="gst-total">0.00</div>
+                </div>
+              </td>
+              <td class="text-right pr-1 font-bold" contenteditable="false" style="width: 15%;" id="gst-total-amount">
+                0.00
+              </td>
+            </tr>
+            <tr>
+              <td colspan="6" class="bold p-1" contenteditable="true" spellcheck="false">RUPEES :- <span
+                  class="amount-in-words" style="font-weight: normal;"></span></td>
+              <td class="text-right pr-1 total-in-words" contenteditable="false">0.00</td>
+            </tr>
+          </tfoot>
+        </table>
 
-      <!-- Hover Action Controls for Table Item Rows -->
-      <div id="table-row-actions" class="table-action-bar no-print flex justify-end items-center gap-2 mt-2 mb-1">
-        <button id="removeItem" type="button"
-          class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-2xs hover:shadow-xs transition duration-150 cursor-pointer">
-          <i data-lucide="minus-circle" class="w-3.5 h-3.5"></i>
-          <span>Remove Item</span>
-        </button>
-        <button id="addItem" type="button"
-          class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-xs hover:shadow transition duration-150 cursor-pointer">
-          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-          <span>Add Item</span>
-        </button>
+        <!-- Hover Action Controls for Table Item Rows -->
+        <div id="table-row-actions" class="table-action-bar no-print flex justify-end items-center gap-2 mt-2 mb-1">
+          <button id="removeItem" type="button"
+            class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-2xs hover:shadow-xs transition duration-150 cursor-pointer">
+            <i data-lucide="minus-circle" class="w-3.5 h-3.5"></i>
+            <span>Remove Item</span>
+          </button>
+          <button id="addItem" type="button"
+            class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-xs hover:shadow transition duration-150 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Add Item</span>
+          </button>
+        </div>
       </div>
-    </div>
 
       <div class="mt-2 font-bold text-[13px]" contenteditable="true" spellcheck="false">Term's &amp; Condition :-</div>
       <ol class="list-decimal list-inside text-[13px] font-normal ml-4" contenteditable="true" spellcheck="false"
@@ -3432,12 +3600,12 @@
 
     window.updateHeaderDocTitle = function (customName) {
       const billEl = document.getElementById('bill');
-      const name = customName !== undefined 
-        ? customName 
+      const name = customName !== undefined
+        ? customName
         : (billEl ? (billEl.dataset.customName || '') : '');
-      
+
       const displayName = (name && name.trim()) ? name.trim() : 'Untitled Bill';
-      
+
       // Desktop top navbar
       const textEl = document.getElementById('headerDocTitleText');
       const inputEl = document.getElementById('headerDocTitleInput');
@@ -3872,7 +4040,7 @@
 
     // Valid unit codes
     const validUnits = [
-      'NOS', 'PCS', 'MTR', 'MTRS', 'KGS', 'GMS', 'LTR', 'MLT', 'BOX', 'BAG', 'MQ', 'M3',
+      'NOS', 'PCS', 'MTR', 'MTRS', 'KGS', 'GMS', 'LTR', 'MLT', 'BOX', 'BAG', 'MQ', 'M3', 'm³',
       'BTL', 'CAN', 'CTN', 'DOZ', 'TUB', 'SET', 'ROL', 'SQFT', 'SQMT', 'LUMP SUM', 'RMT', 'HRS', 'DAY',
       'MIN', 'KWH', 'MTRC', 'TON', 'PRS', 'PAC', 'QUINTAL', 'EA', 'PAIR'
     ];
@@ -3906,15 +4074,20 @@
       const range = selection.getRangeAt(0);
       const cursorOffset = range.startOffset;
 
-      // Remove numbers
-      const cleanInput = input.replace(/[0-9]/g, '');
-      if (cleanInput !== input) {
-        event.target.textContent = cleanInput;
+      // Preserve 'm³' (lowercase m + superscript 3) and allow 'm3'/'3' while typing so suggestions match
+      const trimmed = input.trim();
+      let formatted;
+      if (trimmed.toLowerCase() === 'm³') {
+        formatted = input.replace(/M³/g, 'm³');
+      } else if (/^m?3$/i.test(trimmed)) {
+        formatted = input.toUpperCase();
+      } else {
+        // Remove numbers and auto capitalize
+        formatted = input.replace(/[0-9]/g, '').toUpperCase();
       }
 
-      // Auto capitalize
-      if (cleanInput !== cleanInput.toUpperCase()) {
-        event.target.textContent = cleanInput.toUpperCase();
+      if (formatted !== input) {
+        event.target.textContent = formatted;
       }
 
       // Restore cursor position
@@ -4055,57 +4228,249 @@
       }
     }
 
-    // Function to handle unit input
-    function handleUnitInput(event) {
-      preventNumberInput(event);
-      const input = event.target.textContent.trim().toUpperCase();
-      const suggestions = validUnits.filter(unit => unit.startsWith(input));
+    // --- Floating Unit Suggestions (Live Typing Filter + One-Tap Select) ---
+    let activeUnitCell = null;
+    let unitDropdownEl = null;
+    let unitBlurTimer = null;
+    let unitHighlightIndex = -1;
+    let currentUnitMatches = [];
+    let unitGlobalListenersBound = false;
 
-      if (input && suggestions.length > 0) {
-        // Create or update tooltip
-        let tooltip = event.target.querySelector('.unit-tooltip');
-        if (!tooltip) {
-          tooltip = document.createElement('div');
-          tooltip.className = 'unit-tooltip';
-          tooltip.style.cssText = `
-            position: absolute;
-            background: white;
-            border: 1px solid #ccc;
-            padding: 5px;
-            border-radius: 4px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            z-index: 1000;
-            max-height: 150px;
-            overflow-y: auto;
-            font-size: 12px;
-          `;
-          event.target.style.position = 'relative';
-          event.target.appendChild(tooltip);
-        }
-
-        tooltip.innerHTML = suggestions.map(unit =>
-          `<div class="suggestion" style="cursor: pointer; padding: 2px 5px;" 
-                onclick="this.parentElement.parentElement.textContent = '${unit}'">${unit}</div>`
-        ).join('');
-      } else {
-        // Remove tooltip if no suggestions
-        const tooltip = event.target.querySelector('.unit-tooltip');
-        if (tooltip) tooltip.remove();
+    function getUnitSuggestionsDropdown() {
+      if (unitDropdownEl && document.body.contains(unitDropdownEl)) {
+        return unitDropdownEl;
       }
+      unitDropdownEl = document.createElement('div');
+      unitDropdownEl.id = 'unitSuggestionsDropdown';
+      unitDropdownEl.className = 'unit-suggestions-dropdown no-print';
+      unitDropdownEl.innerHTML = `<div class="unit-suggestions-list"></div>`;
+      document.body.appendChild(unitDropdownEl);
+
+      if (!unitGlobalListenersBound) {
+        unitGlobalListenersBound = true;
+        window.addEventListener('resize', () => {
+          if (activeUnitCell) positionUnitSuggestions(activeUnitCell);
+        });
+        window.addEventListener('scroll', () => {
+          if (activeUnitCell) positionUnitSuggestions(activeUnitCell);
+        }, true);
+        document.addEventListener('mousedown', (e) => {
+          if (!activeUnitCell || !unitDropdownEl) return;
+          if (activeUnitCell.contains(e.target) || unitDropdownEl.contains(e.target)) return;
+          closeUnitSuggestions();
+        });
+      }
+
+      return unitDropdownEl;
+    }
+
+    function getFilteredUnits(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) return [...validUnits];
+      const startsMatches = [];
+      const containsMatches = [];
+      validUnits.forEach(unit => {
+        const u = unit.toLowerCase();
+        const isCubicAlias = unit === 'm³' && (q === 'm' || q === 'm3' || q === '3');
+        if (u.startsWith(q)) {
+          startsMatches.push(unit);
+        } else if (u.includes(q) || isCubicAlias) {
+          containsMatches.push(unit);
+        }
+      });
+      return [...startsMatches, ...containsMatches];
+    }
+
+    function positionUnitSuggestions(cell) {
+      if (!cell || !unitDropdownEl || !unitDropdownEl.classList.contains('open')) return;
+      const rect = cell.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const ddRect = unitDropdownEl.getBoundingClientRect();
+      const ddWidth = ddRect.width || 220;
+      const ddHeight = ddRect.height || 40;
+
+      let left = rect.left + (rect.width - ddWidth) / 2;
+      left = Math.max(8, Math.min(left, vw - ddWidth - 8));
+
+      const spaceBelow = vh - rect.bottom;
+      const spaceAbove = rect.top;
+      let top = rect.bottom + 6;
+      if (spaceBelow < ddHeight + 10 && spaceAbove > spaceBelow) {
+        top = Math.max(8, rect.top - ddHeight - 6);
+      }
+
+      unitDropdownEl.style.left = `${Math.round(left)}px`;
+      unitDropdownEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function placeCaretAtEnd(el) {
+      try {
+        el.focus();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) { }
+    }
+
+    function selectUnitSuggestion(cell, unit) {
+      if (unitBlurTimer) {
+        clearTimeout(unitBlurTimer);
+        unitBlurTimer = null;
+      }
+      if (!cell) return;
+      cell.textContent = unit;
+      closeUnitSuggestions();
+      if (document.activeElement === cell) {
+        placeCaretAtEnd(cell);
+      }
+      window.isBillSaved = false;
+      window.hasUserStarted = true;
+      window.updateActionButtons?.();
+      try { calculateTotal?.(); } catch { }
+    }
+
+    function updateUnitHighlight() {
+      if (!unitDropdownEl) return;
+      const items = unitDropdownEl.querySelectorAll('.unit-suggestion-item');
+      items.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === unitHighlightIndex);
+        if (idx === unitHighlightIndex) {
+          btn.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function renderUnitSuggestions(cell) {
+      if (!cell) return;
+      if (unitBlurTimer) {
+        clearTimeout(unitBlurTimer);
+        unitBlurTimer = null;
+      }
+      const rawText = (cell.textContent || '').trim();
+      // Only show suggestions while the user is actively typing text
+      if (!rawText) {
+        closeUnitSuggestions();
+        return;
+      }
+      activeUnitCell = cell;
+      const dropdown = getUnitSuggestionsDropdown();
+      const listEl = dropdown.querySelector('.unit-suggestions-list');
+      const currentVal = rawText.toLowerCase() === 'm³' ? 'm³' : rawText.toUpperCase();
+      currentUnitMatches = getFilteredUnits(rawText);
+      unitHighlightIndex = currentUnitMatches.length > 0 ? 0 : -1;
+
+      listEl.innerHTML = '';
+      if (currentUnitMatches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'unit-suggestions-empty';
+        empty.textContent = 'No match';
+        listEl.appendChild(empty);
+      } else {
+        currentUnitMatches.forEach((unit, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'unit-suggestion-item';
+          if (unit === currentVal) btn.classList.add('selected');
+          if (idx === unitHighlightIndex) btn.classList.add('active');
+          btn.textContent = unit;
+          btn.addEventListener('mousedown', (e) => {
+            e.preventDefault(); // Prevent cell blur before click fires
+          });
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectUnitSuggestion(cell, unit);
+          });
+          listEl.appendChild(btn);
+        });
+      }
+
+      dropdown.classList.add('open');
+      positionUnitSuggestions(cell);
+    }
+
+    function closeUnitSuggestions() {
+      if (unitDropdownEl) {
+        unitDropdownEl.classList.remove('open');
+      }
+      activeUnitCell = null;
+      unitHighlightIndex = -1;
+      currentUnitMatches = [];
+    }
+
+    function handleUnitKeydown(event) {
+      const isOpen = unitDropdownEl && unitDropdownEl.classList.contains('open') && activeUnitCell === event.target;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        if (!isOpen) return;
+        event.preventDefault();
+        if (currentUnitMatches.length > 0) {
+          unitHighlightIndex = (unitHighlightIndex + 1) % currentUnitMatches.length;
+          updateUnitHighlight();
+        }
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        if (!isOpen) return;
+        event.preventDefault();
+        if (currentUnitMatches.length > 0) {
+          unitHighlightIndex = (unitHighlightIndex - 1 + currentUnitMatches.length) % currentUnitMatches.length;
+          updateUnitHighlight();
+        }
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (isOpen && unitHighlightIndex >= 0 && currentUnitMatches[unitHighlightIndex]) {
+          selectUnitSuggestion(event.target, currentUnitMatches[unitHighlightIndex]);
+        } else {
+          closeUnitSuggestions();
+          event.target.blur();
+        }
+      } else if (event.key === 'Escape') {
+        closeUnitSuggestions();
+      } else if (event.key === 'Tab') {
+        closeUnitSuggestions();
+      }
+    }
+
+    // Function to handle unit input (live typing filter)
+    function handleUnitInput(event) {
+      handleUnitInputWithCapital(event);
+      renderUnitSuggestions(event.target);
     }
 
     // Function to validate unit
     function validateUnit(event) {
-      const unit = event.target.textContent.trim().toUpperCase();
-      const tooltip = event.target.querySelector('.unit-tooltip');
-      if (tooltip) tooltip.remove();
+      const cell = event.target;
+      if (unitBlurTimer) clearTimeout(unitBlurTimer);
+      unitBlurTimer = setTimeout(() => {
+        if (activeUnitCell === cell) {
+          closeUnitSuggestions();
+        }
+        const rawUnit = cell.textContent.trim();
+        const unit = rawUnit.toLowerCase() === 'm³' ? 'm³' : rawUnit.toUpperCase();
+        const tooltip = cell.querySelector('.unit-tooltip');
+        if (tooltip) tooltip.remove();
 
-      if (unit && !validUnits.includes(unit)) {
-        showToast('Invalid unit code. Allowed: ' + validUnits.join(', '), 'warning');
-        event.target.textContent = '';
-      } else {
-        event.target.textContent = unit;
-      }
+        if (unit && !validUnits.includes(unit)) {
+          showToast('Invalid unit code. Allowed: ' + validUnits.join(', '), 'warning');
+          cell.textContent = '';
+        } else {
+          cell.textContent = unit;
+        }
+      }, 120);
+    }
+
+    function bindUnitCellListeners(cell) {
+      cell.removeEventListener('input', handleUnitInput);
+      cell.removeEventListener('keydown', handleUnitKeydown);
+      cell.removeEventListener('blur', validateUnit);
+      cell.removeEventListener('input', preventNumberInput);
+      cell.removeEventListener('input', handleUnitInputWithCapital);
+
+      // Suggestions open ONLY while typing (input event), never on focus/click/select
+      cell.addEventListener('input', handleUnitInput);
+      cell.addEventListener('keydown', handleUnitKeydown);
+      cell.addEventListener('blur', validateUnit);
     }
 
     // Add event listeners to all editable cells
@@ -4116,19 +4481,9 @@
         cell.addEventListener('input', calculateTotal);
       });
 
-      // Add unit validation to unit cells
+      // Add unit suggestions & validation to unit cells
       const unitCells = document.querySelectorAll('.unit-cell');
-      unitCells.forEach(cell => {
-        // Remove existing listeners to prevent duplicates
-        cell.removeEventListener('input', handleUnitInput);
-        cell.removeEventListener('blur', validateUnit);
-        cell.removeEventListener('input', preventNumberInput);
-        cell.removeEventListener('input', handleUnitInputWithCapital);
-
-        // Add new listeners
-        cell.addEventListener('input', handleUnitInputWithCapital);
-        cell.addEventListener('blur', validateUnit);
-      });
+      unitCells.forEach(bindUnitCellListeners);
 
       // Add HSN/SAC auto-capitalization
       const hsnCells = document.querySelectorAll('td:nth-child(3)');
@@ -4240,15 +4595,7 @@
     // Initialize listeners for all existing rows
     function initializeAllRows() {
       const unitCells = document.querySelectorAll('.unit-cell');
-      unitCells.forEach(cell => {
-        cell.removeEventListener('input', handleUnitInput);
-        cell.removeEventListener('blur', validateUnit);
-        cell.removeEventListener('input', preventNumberInput);
-        cell.removeEventListener('input', handleUnitInputWithCapital);
-
-        cell.addEventListener('input', handleUnitInputWithCapital);
-        cell.addEventListener('blur', validateUnit);
-      });
+      unitCells.forEach(bindUnitCellListeners);
 
       // Add HSN/SAC auto-capitalization for existing rows
       const hsnCells = document.querySelectorAll('td:nth-child(3)');
